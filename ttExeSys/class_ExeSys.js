@@ -18,6 +18,7 @@ class modelExecutionSystem {
 
     // Constructor for the Execution System Class
     constructor() {
+        this.runRealTime = true;
         this.guitimerPeriodMS = 100;         // 100 ms main gui timer
         this.guitimerHTMLModulo = 10;        // update html every 10th cycle
         this.activeModel = null;
@@ -25,6 +26,8 @@ class modelExecutionSystem {
         this.updateCounter = 0;
         this.messageOutCounter = 0;
         this.messageInCounter = 0;
+        this.running = false;
+        this.reset = false;
         // More Class Fields, not declared above...
         this.headerLink = document.getElementById("ttExeSys_header");       // link to the exesys header div
         this.headerPainted = false;                                         // trigger to (re)paint header
@@ -35,7 +38,8 @@ class modelExecutionSystem {
         this.treeViewLink = document.getElementById("ttExeSys_treeview");   // link to exesys treeview div
         this.treeViewPainted = false;                                       // trigger to (re)paint treeview div
         this.mainViewDiv = document.getElementById("ttExeSys_mainview");
-
+        this.modelsUpdateDeltaTime = 0;
+        this.modelsExeDeltaTime = 0;
         this.mainViewDiv.addEventListener('dragover', function(event) {
             event.preventDefault();
             event.dataTransfer.dropEffect = "copy";                            
@@ -61,13 +65,26 @@ class modelExecutionSystem {
         this.activeModelNameUpdate = true;      // trigger to update header name field
         this.treeViewPainted = false;           // trigger to repaint treeview div
     }
+    startTimedExecution(){
+        if(this.activeModel!=null){
+            this.activeModel.running = true;
+        }
+    }
+    stopTimedExecution(){
+        if(this.activeModel!=null){
+            this.activeModel.running = false;
+        }
+    }
+    resetTimedExecution(){
+
+    }
 
     /////////////////////////////////////////////////////////////////
     // helper methods to paint html elements
     paintHeader() {
         let htmlString = `<h1>Simple Model Explorer</h1>
-            <h2>TT Digital Systems</h2>
-            <h3 id="activeModel" class='clickablelistitem' onclick='bResetActiveModel()'>active model: no model selected</h3>`;
+            <h3 id="activeModel" class='clickablelistitem' onclick='bResetActiveModel()'>active model: no model selected</h3>
+            <span><button type="button" onclick="ModelExeSys.startTimedExecution()">Start</button><button type="button" onclick="ModelExeSys.stopTimedExecution()">Stop</button><button type="button" onclick="ModelExeSys.resetTimedExecution()">Reset</button> </span>`;
         this.headerLink.innerHTML = htmlString;
         this.headerActiveModel = document.getElementById("activeModel");
         this.headerPainted = true;
@@ -167,47 +184,6 @@ class modelExecutionSystem {
                 });
             }
         });
-
-        
-        /* index = 0;
-        this.activeModel.properties.forEach(function (prop) {
-            let el = document.getElementById("prop"+index)
-            el.valueobject = prop;  
-            el.valueobject.treeviewLIref = el;
-            el.dblclick = false;
-            el.addEventListener('contextmenu', function(event) {
-                event.preventDefault(); // Prevent default browser menu
-                setTimeout(() => {
-                    if(!el.dblclick)
-                    {
-                        let userInput = prompt(el.valueobject.instancedesc, el.valueobject.value);
-                        if (userInput !== null) {
-                            el.valueobject.value = userInput;                    
-                        }
-                    }
-                }, 10);// 10 ms wait before evaluation of dblclick
-                
-                
-            });
-            el.addEventListener('dbclick', function(event) {
-                el.dblclick = true;
-            });
-            index++;
-        });
-        index = 0;
-        this.activeModel.states.forEach(function (prop) {
-            let el = document.getElementById("state"+index)
-            el.valueobject = prop;  
-            el.valueobject.treeviewLIref = el;
-            el.addEventListener('contextmenu', function(event) {
-                event.preventDefault(); // Prevent default browser menu
-                let userInput = prompt(el.valueobject.instancedesc, el.valueobject.value);
-                if (userInput !== null) {
-                    el.valueobject.value = userInput;
-                }
-            });  
-            index++;
-        }); */
     }
     
     paintTreeView(){
@@ -222,7 +198,9 @@ class modelExecutionSystem {
         this.treeViewPainted = true;
     }
     paintFooter(){
-
+        let htmlString = "<h3>Plots upate time (ms)"+this.modelsUpdateDeltaTime+"</h3>";
+        htmlString += "<h3>Model execution time (ms)"+this.modelsExeDeltaTime+"</h3>";
+        this.footerLink.innerHTML = htmlString;
         this.footerPainted = true;
     }
     /////////////////////////////////////////////////////////////////
@@ -271,6 +249,9 @@ class modelExecutionSystem {
             this.paintFooter();
             
         }
+        let htmlString = "<h3>Plots upate time (ms) "+this.modelsUpdateDeltaTime+"</h3>";
+        htmlString += "<h3>Model execution time (ms) "+this.modelsExeDeltaTime+"</h3>";
+        this.footerLink.innerHTML = htmlString;
     }
     updateHTML() {
         this.updateHeader();
@@ -279,8 +260,19 @@ class modelExecutionSystem {
 
         // Models HTML
         if(this.activeModel != null)
-        {
-
+        {   let needupdate = false;
+            let modelsUpdateStartTime = performance.timeOrigin + performance.now();
+            this.activeModel.properties.forEach(function (state) {
+                state.updatevaluesonSciChart();
+                needupdate = true;
+            });
+            this.activeModel.states.forEach(function (prop) {
+                prop.updatevaluesonSciChart();
+                needupdate = true;
+            }); 
+            if(needupdate)
+                scicharsurfaceref.zoomExtents();
+             this.modelsUpdateDeltaTime = performance.timeOrigin + performance.now() - modelsUpdateStartTime;
         }
     }
 
@@ -292,7 +284,31 @@ class modelExecutionSystem {
         // execute the models
         if(this.activeModel != null)
         {
-
+            if(this.activeModel.running)
+            {                
+                let modelsExeStartTime = performance.timeOrigin + performance.now();             
+                
+                if(this.runRealTime){
+                    let loops = parseInt((this.guitimerPeriodMS/1000)/this.activeModel.deltaTime.value);
+                    for(let i = 0; i < loops; i++){
+                        this.activeModel.ExecuteInitReInit();
+                        this.activeModel.ExecuteTimeSlice(this.guitimerPeriodMS);
+                    }
+                }                
+                else{
+                    this.activeModel.ExecuteInitReInit();
+                    this.activeModel.ExecuteTimeSlice(this.guitimerPeriodMS);   
+                }
+                
+                
+                this.modelsExeDeltaTime = performance.timeOrigin + performance.now() - modelsExeStartTime;
+        
+            }
+            else{
+                if(this.activeModel.reset){
+                    this.activeModel.reset = false;
+            }}
+                 
         }
 
         // execute every nth cycle

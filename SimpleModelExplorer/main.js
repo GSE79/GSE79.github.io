@@ -13,18 +13,29 @@ var scicharsurfaceref = null;
 // Equivalent of imports when using index.min.js is to declare global variables like this
 const { SciChartSurface, 
   NumericAxis, 
-  FastLineRenderableSeries, 
+  SciChartJSLightTheme,
+  FastLineRenderableSeries,   
+  AUTO_COLOR,
   XyDataSeries, 
   LegendModifier,
   ELegendPlacement,
   ELegendOrientation } =
   SciChart;
 
+  
+
 async function initSciChart() {
   // Create the SciChartSurface in the div 'ttExeSys_mainview'
   const { sciChartSurface, wasmContext } = await SciChartSurface.create(
     "ttExeSys_mainview"
   );
+
+  sciChartSurface.padding.right = 50;
+  sciChartSurface.padding.bottom = 50;
+
+  const theme = new SciChartJSLightTheme();
+  // configure the palette on the theme
+  theme.strokePalette = ["red", "yellow", "green", "blue"];
 
   // Create an X,Y Axis and add to the chart
   const xAxis = new NumericAxis(wasmContext);
@@ -35,6 +46,7 @@ async function initSciChart() {
 
   scicharsurfaceref = sciChartSurface;
   wasmcontext = wasmContext;
+
 
   // 2. Add the LegendModifier to display the legend
   sciChartSurface.chartModifiers.add(
@@ -53,6 +65,7 @@ SciChartSurface.configure({
 });
 
 initSciChart();
+ 
 
 // link the ScichartSurface to
 

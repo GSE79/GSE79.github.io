@@ -41,12 +41,12 @@ class ideal_GearShaft extends Model {
     // - this is where physics is calculated
     Time_Loop(...args){
         // net torque is the sum of all torques acting on the inertia
-        netTorque = disturbanceTorque + inputTorque; 
+        this.netTorque.value = this.disturbanceTorque.value + this.inputTorque.value; 
         // angular acceleration is the net torque divided by inertia
-        acceleration = netTorque / inertia;
+        this.acceleration.value = this.netTorque.value / this.inertia.value;
         // velocity is in the integral of acceleration
-        velocity += acceleration * deltaTime;
+        this.velocity.value += this.acceleration.value * this.deltaTime.value;
         // position is in the integral of velocity
-        position += velocity * deltaTime;
+        this.position.value += this.velocity.value * this.deltaTime.value;
     }
 }

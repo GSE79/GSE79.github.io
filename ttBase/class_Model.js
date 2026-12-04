@@ -41,10 +41,12 @@ class Model {
         // Create empty container for model time data
         this.xValues = [];
 
+        this.needsreinit = true;
+
         // Base Model Properties
         this.modelType = new Valueclass("Model Type", "baseModelType", null);
         this.modelDescription = new Valueclass("Model Description", "abstract base class from which models are built", null);           
-        this.deltaTime = new Valueclass("Loop Period", 0.001, Units.Time); // s Time Loop Period
+        this.deltaTime = new Valueclass("Loop Period", 0.000001, Units.Time); // s Time Loop Period
 
         // Base Model States
         this.initCycles = new Valueclass("Init Cycles", 0, null);
@@ -72,15 +74,31 @@ class Model {
         throw new Error("Abstract method 'Loop' must be implemented.");
     }
     // The Timed Loop called by ExeSys
-    ExecuteTimeSlice() {
+    ExecuteTimeSlice(guittimeMS) {
         this.Time_Loop();
         this.loopCycles.value++;
         this.loopsDuration.value += this.deltaTime.value;
+        let modval = parseInt(((guittimeMS/1000) / this.deltaTime.value));
+        if ((this.loopCycles.value % modval) == 0){
+            this.xValues.push(this.loopsDuration.value);
+            this.properties.forEach(function (prop) {             
+                    prop.yValues.push(prop.value);             
+                
+            });
+            this.states.forEach(function (prop) { 
+                prop.yValues.push(prop.value); 
+            });
+        } 
     }
     // The InitReInit called by ExeSys
     ExecuteInitReInit() {
-        this.Init_ReInit();
-        this.initCycles++;
+        if(this.needsreinit)
+        {
+            this.Init_ReInit();
+            this.initCycles++;
+            this.needsreinit = false;
+        }
+        
     }
 
 

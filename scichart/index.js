@@ -18,6 +18,7 @@ async function initSciChart() {
   // Add a series
   sciChartSurface.renderableSeries.add(
     new FastLineRenderableSeries(wasmContext, {
+      stroke: AUTO_COLOR,
       dataSeries: new XyDataSeries(wasmContext, {
         xValues: [0, 1, 2, 3, 4],
         yValues: [2, 1, 4, 3, 2],
