@@ -12,6 +12,11 @@ If we then introduce API features to the C/C++ controller code, architect the co
 
 Example development projects are documented using a "first principles" approach to applying physics, mathematics, and computer science
 
+
+
+Example README
+[https://github.com/AntonioFalcaoJr/EventualShop/tree/release](https://github.com/AntonioFalcaoJr/EventualShop/tree/release)
+
 The main objective of this **cloud-native** project is to represent the state-of-the-art of a **distributed**, **reliable**, and **highly scalable** system by interpreting the most relevant principles of [**Reactive
 Domain Driven Design**](https://www.infoq.com/articles/modeling-uncertainty-reactive-ddd/).
 
