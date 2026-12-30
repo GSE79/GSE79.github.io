@@ -1,7 +1,7 @@
 ## :book: Control Systems: Theory, Application, Product Development
 > Audience
 
-This project is presented with engineers, scientists, and students in mind.  Those with interest in control systems, connectivity solutions, and production infrastructure will find example real-word product applications.  In an effort to "bridge the gap" between education and implementation, examples work through necessary theory then implementation in Firmware, Software, and Hardware.
+This project is presented with engineers, scientists, and students in mind.  Those with interest in control systems, connectivity solutions, and production infrastructure will find real-word product examples.  In an effort to "bridge the gap" between education and implementation, examples work through necessary theory then implementation in Firmware, Software, and Hardware.
 > Goal
 
 A primary goal of this work is to demonstrate an enterprise ecosystem approach to developing controllers, gateways, and other components.  Consider companies operating in satellite communication, medical device, manufacturing, or similar mechatronic industries.  They sell products which implement many forms of real-time control: low-level motor control, high-level position/speed control, temperature control, level control, and more.  Control products are industrial, embedded, or mixed systems.  Often controllers utilize gateway features to connect with data and management systems that span networks of varying technology.  Starting from an ecosystem architecture will improve time to market by simplifying implementation in FW/SW and maximizing reuse of tested core IP.
