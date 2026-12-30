@@ -69,9 +69,23 @@ Often FW/SW development is begun on proof-of-concept HW.  Evolution of the HW ca
 <details>
     <summary> General Theory </summary>
     
-> Real-time mathematics computing
+> Computing for Controls
 
+</details>
 
+<details>
+    <summary> Clean Architecture for Controls </summary>
+    
+> the Embedded/Linux ecosystem
+
+</details>
+
+<details>
+    <summary> Ground Station ACS </summary>
+    
+> Embedded Controllers
+
+> Industrial Devices
 
 </details>
 
