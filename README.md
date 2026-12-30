@@ -36,6 +36,15 @@ Physics, mathematics, and computer science theory define what can and cannot pos
 > Rule of Thumb 👍
 
 If it's fast in the real-world, it has to be fast in the computer too.  Changes in temperature or level of LN2 are controlled very slowly in a cryogenic freezer.  Real-world effects are measurable over minutes with full control periods lasting days or longer.  For these control cycles, if the compute system can generally execute on a 1-minute period effective control of temperature and level is possible.  However, it may be necessary to perform digital signal processing on sensor inputs used in the temp/level control.  Fast sensor inputs could be measured and processed at 100 Hz to produce a clean filtered signal at 1-minute samples.  Now a hierarchy of timing requirements is building.  If we consider the real-time control loop that is driving voltage to the carousel motor, it requires deterministic execution of 1000 Hz or faster.
+> Machine Computing Limitations
+
+Always remember that a computer is a machine, a computing machine.  It can do a limited number of things utilizing its finite amount of memory, storage, and calculation cycles.  Given enough time and resources, a custom machine can be built to achieve optimal performance.  When schedule and resource constraints are real, a different type of machine must be integrated from components available for purchase.  There's always more than one way to solve a problem in product development.  Choosing the right HW for the FW/SW is critical.  Along with timing, memory, storage, i/o, and networking must be considered.  What about user interfaces?  How do our customers interact with the product?  Should the user interface be integral to the controller?  What about interfaces for our production staff and service techs?  Do distributors need their own interface?  What about testing and reporting quality metrics?
+
+A mix of bare-metal uCs, SBCs running QNX, and connected servers can be ideal for satellite ground station systems.  Low-level axis control closes a speed loop about motor rotor RPM.  A uC with hard real-time FW execution can handle axis control.  Local antenna control, including the main trajectory planning loop, executes synchronously with, and slower than, the axis speed loops.  An SBC running QNX can handle antenna control.  Assume the antenna is not alone, some ground station applications require multiple antennae moving synchronously, possibly performing hand-offs, or at least co-located.  A server system with data backend and application server run the supervisory monitor and control systems.  
+> Cross-Platform Computing
+
+What is cross-platform computing?  Its clear from the ground station controller example above that a variety of different independent computing machines must integrate, communicate, and perform a coordinated task as one distributed system.  If we can develop FW/SW solutions that are reusable without modification 
+
 
 </details>
 
