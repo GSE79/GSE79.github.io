@@ -60,6 +60,9 @@ In this context, cross-platform coding extends to inter-communication concepts a
 Commercial objectives drive product developments.  As part of the development process, engineers must consider if the product under development will meet its commercial objectives.  Will it be to market in time for advertised or contract date?  What decisions must the development team make to meet the schedule?  What happens if more time is needed?  How much will it cost to produce?  What margins are expected?  What is the return on investment?  Quality is also important.  Some systems must be verifiably accurate at installation, others can support some flaws with continuous improvement and user feedback.
 
 If the schedule is short, integration of components available for purchase is faster than ground-up development of custom components.  Buying is better when the schedule is short.  It often leads to a higher per unit cost that is quicker to production release.  If time permits, development of custom components could be the best approach for demanding applications and high-volume products.  If quality is paramount, robust testing is necessary.  
+> Technology Evolution
+
+Often FW/SW development is begun on proof-of-concept HW.  Evolution of the HW can occur over time.  Perhaps driven by performance enhancements, new features, or cost-down initiatives, HW changes are inevitable.  If cleanly architected, development engineers can spend more time on new innovations and less time on recreations for new HW.
 
 </details>
 
