@@ -1,4 +1,4 @@
-## :book: Control Systems: Concepts, Applications, Products
+## :book: Control Systems: Theory, Application, Product Development
 > Audience
 
 This project is presented with engineers, scientists, and students in mind.  Those with interest in control systems, connectivity solutions, and production infrastructure will find example real-word product applications.  In an effort to "bridge the gap" between education and implementation, examples work through necessary theory then implementation in Firmware, Software, and Hardware.
