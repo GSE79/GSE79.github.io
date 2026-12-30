@@ -260,19 +260,20 @@ class modelExecutionSystem {
 
         // Models HTML
         if(this.activeModel != null)
-        {   let needupdate = false;
-            let modelsUpdateStartTime = performance.timeOrigin + performance.now();
-            this.activeModel.properties.forEach(function (state) {
-                state.updatevaluesonSciChart();
-                needupdate = true;
-            });
-            this.activeModel.states.forEach(function (prop) {
-                prop.updatevaluesonSciChart();
-                needupdate = true;
-            }); 
-            if(needupdate)
+        {   
+            
+            if(this.activeModel.running){
+                let modelsUpdateStartTime = performance.timeOrigin + performance.now();
+                this.activeModel.properties.forEach(function (state) {
+                    state.updatevaluesonSciChart();
+                });
+                this.activeModel.states.forEach(function (prop) {
+                    prop.updatevaluesonSciChart();
+                }); 
                 scicharsurfaceref.zoomExtents();
-             this.modelsUpdateDeltaTime = performance.timeOrigin + performance.now() - modelsUpdateStartTime;
+                this.modelsUpdateDeltaTime = performance.timeOrigin + performance.now() - modelsUpdateStartTime;
+            }              
+            
         }
     }
 

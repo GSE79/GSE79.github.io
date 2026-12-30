@@ -36,7 +36,7 @@ class Valueclass {
     }
     updatevaluesonSciChart(){
         if(this.scichartsesriesref!=null){
-            if(this.yValues.length-1 > this.lastindexonplot){
+            if((this.yValues.length-1) > this.lastindexonplot){
                 this.scichartsesriesref.appendRange(ModelExeSys.activeModel.xValues.slice(this.lastindexonplot+1),this.yValues.slice(this.lastindexonplot+1));
                 this.lastindexonplot = this.yValues.length-1;
             } 

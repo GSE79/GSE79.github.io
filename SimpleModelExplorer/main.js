@@ -83,5 +83,5 @@ var GarysGearShaft = new ideal_GearShaft("Gary's Ideal Gear Shaft", ModelExeSys)
 var SholandasGearShaft = new ideal_GearShaft("Sholanda's Ideal Gear Shaft", ModelExeSys);
 
 // Start GUI Timer
-let guiTimer = setInterval(ModelExeSys.GUITimer.bind(ModelExeSys), 100);
+var guiTimer = setInterval(ModelExeSys.GUITimer.bind(ModelExeSys), 100);
 
