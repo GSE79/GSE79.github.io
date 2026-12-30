@@ -1,10 +1,10 @@
-## :bulb: Control Systems: Concepts, Applications, Products
+## :book: Control Systems: Concepts, Applications, Products
 > Audience
 
-This project is presented with engineers, scientists, and students in mind.  Those who may be interest in control systems, connectivity solutions, and production IT infrastructure will find example solutions to real-word product applications.
+This project is presented with engineers, scientists, and students in mind.  Those with interest in control systems, connectivity solutions, and production infrastructure will find example real-word product applications.  In an effort to "bridge the gap" between education and implementation, examples work through necessary theory then implementation in Firmware, Software, and Hardware.
 > Goal
 
-A primary goal of this work is to demonstrate an enterprise ecosystem approach to development of control and connectivity products.  Consider companies operating in satellite communication, medical device, manufacturing, or similar mechatronic industries.  They sell products which implement many forms of real-time control: low-level motor control, high-level position/speed control, temperature control, level control, and more.  Control products are industrial, embedded, or mixed systems.  Often controllers utilize gateway features to connect with data and management systems that span networks of varying technology.
+A primary goal of this work is to demonstrate an enterprise ecosystem approach to developing controllers, gateways, and other components.  Consider companies operating in satellite communication, medical device, manufacturing, or similar mechatronic industries.  They sell products which implement many forms of real-time control: low-level motor control, high-level position/speed control, temperature control, level control, and more.  Control products are industrial, embedded, or mixed systems.  Often controllers utilize gateway features to connect with data and management systems that span networks of varying technology.
 > Real-world Applications
 
 We could be tasked with the development of a control products line, scalable to support a range of satellite ground station antennae.  We could be tasked with the development of a robotic gripper that integrates via API with a Linux robot controller.  We could be asked to implement a motion, level, and temperature control system for a cryogenic freezer with continuously evolving API integrations for BMS.    
@@ -20,7 +20,9 @@ We then introduce API features to the C/C++ controller code.  We architect the c
 > GUIs, Simulators, and Data Systems
 
 This project will demonstrate some common integrations with backend and frontend systems for production, data, and user interfaces.  Using web assemblies, our clean C/C++ integrates with HTML/Javascript frontends. Now embedded controllers are enabled with web frontends and live data.  Using the same C/C++ IP without modification, rich PC GUIs are developed to support production personnel, technicians, and others from C#/.NET.  Again, without modification, C/C++ IP is used to develop Qt based applications for analysis and simulation.
+> Practical Considerations
 
+Physics, mathematics, and computer science theory define what can and cannot possibly be done.  The intersection of theory with real component limitations is explained in this project.  Hardware used in computing systems establishes a fundamental limit on software timing.  An oscillator will drive a main CPU clock.  If the oscillator is highly deterministic with very little frequency error, the CPU main clock will be stable.  A lower quality oscillator will cause the CPU clock to exhibit frequency error.  Implementation of real-time mathematics in computing systems requires a known relationship between real physical time and FW/SW execution time.
 
 ## [Link to the Live Site](https://gse79.github.io/)
 
